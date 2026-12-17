@@ -305,3 +305,11 @@
     grid-template-columns: 52px 1fr;
   }
 }
+
+/* Show the symbol at the left of the official ICLR wordmark. */
+.publications .pub-thumb-col .preview[src*="ICLR.svg"] {
+  padding: 9px 0;
+  height: 78px;
+  object-fit: cover;
+  object-position: left center;
+}

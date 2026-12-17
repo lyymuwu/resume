@@ -61,7 +61,7 @@ social: true
   <section class="card">
     <h3>Highlights</h3>
     <ul>
-      <li>AAAI 2025 publication and poster presentation in Philadelphia.</li>
+      <li>Four of our papers have been accepted at CCF-A conferences.</li>
       <li>Co-first-author paper accepted by Military Medical Research (SCI Q1, IF 22.9) in 2025.</li>
       <li>MAGIC was featured by the "我爱计算机视觉" WeChat account in Dec 2025.</li>
       <li>National Scholarship.</li>
