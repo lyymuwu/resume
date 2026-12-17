@@ -1,65 +1,77 @@
 ---
 layout: default
 ---
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
+<section id="intro" class="intro" aria-labelledby="name">
+  <div class="identity">
+    <p class="affiliation">Ph.D. Student · 2025 Cohort<span> · Nanjing University</span></p>
+    <h1 id="name"><span aria-hidden="true">$</span> Yayuan Li <small lang="zh">李雅元</small></h1>
+  </div>
+  <div class="portrait">
+    <img src="{{ page.portrait | prepend: '/assets/img/' | relative_url }}" alt="Yayuan Li">
+  </div>
+  <div class="intro-copy">
+    <p class="motto">{{ page.motto }}</p>
+    {{ content }}
+  </div>
+  <div class="contact-row">
+    <a href="mailto:{{ site.data.socials.email | encode_email }}">Email ↗</a>
+    <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Google Scholar ↗</a>
+    <a href="https://github.com/{{ site.data.socials.github_username }}">GitHub ↗</a>
+    <a href="{{ '/cv/' | relative_url }}">CV ↗</a>
+  </div>
+</section>
 
-  <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px) 30vw, 95vw{% endcapture %}
-          {% include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image cache_bust=true %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
-      </div>
+<section class="updates" aria-label="Latest news">
+  <div class="command"><span><b aria-hidden="true">›</b> research-status --live</span><a href="{{ '/news/' | relative_url }}">All news →</a></div>
+  {% include updates.liquid limit=2 %}
+</section>
+
+<section class="papers" aria-labelledby="publications">
+  <div class="section-heading">
+    <h2 id="publications">Publications</h2>
+    <input id="paper-filter" type="search" placeholder="Search papers" aria-label="Search papers by title, author, venue or year">
+  </div>
+  {% bibliography --template home_paper %}
+  <p id="no-papers" hidden role="status">No papers match your search.</p>
+  <script src="{{ '/assets/js/home-papers.js' | relative_url }}" defer></script>
+</section>
+
+<div class="home-extras">
+  <section aria-labelledby="highlights">
+    <h2 id="highlights">Highlights</h2>
+    <ul class="highlights-list">
+      <li>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h9l4 4v12H6zM15 3v5h4M9 12h7M9 15h5M3 6v16h13"/></svg>
+        <div><strong>4 papers accepted at CCF-A conferences</strong><small>AAAI 2025 · ICML 2026 · ICLR 2027 × 2</small></div>
+      </li>
+      <li>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 12h5l2-5 4 10 2-5h5"/></svg>
+        <div><strong>Military Medical Research</strong><small>Co-first author · 2025 · SCI Q1 · IF 22.9</small></div>
+      </li>
+      <li>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9h5l10-5v15L9 14H4a2 2 0 0 1-2-2v-1a2 2 0 0 1 2-2zM9 9v5M5 14l2 6h4l-2-6M22 10v3"/></svg>
+        <div><strong>MAGIC featured on WeChat</strong><small>我爱计算机视觉 · Dec 2025</small></div>
+      </li>
+      <li>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8 14 6 22l6-3 6 3-2-8"/></svg>
+        <div><strong>National Scholarship</strong><small>国家奖学金 · 2022</small></div>
+      </li>
+    </ul>
+  </section>
+  <section aria-labelledby="honors">
+    <h2 id="honors">Awards &amp; Honors</h2>
+    {% for item in site.data.honors limit: 3 %}
+      {% include home_honor.liquid %}
+    {% endfor %}
+    {% if site.data.honors.size > 3 %}
+      <details>
+        <summary>Earlier awards ({{ site.data.honors.size | minus: 3 }})</summary>
+        {% for item in site.data.honors offset: 3 %}
+          {% include home_honor.liquid %}
+        {% endfor %}
+      </details>
     {% endif %}
-
-    <div class="clearfix">{{ content }}</div>
-
-    {% if page.news and site.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a>
-      </h2>
-      {% include news.liquid limit=true %}
-    {% endif %}
-
-    {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected Publications</a>
-      </h2>
-      {% include selected_papers.liquid %}
-    {% endif %}
-
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% include social.liquid %}</div>
-        {% if site.contact_note %}
-          <div class="contact-note">{{ site.contact_note }}</div>
-        {% endif %}
-      </div>
-    {% endif %}
-
-    {% if site.newsletter.enabled and site.footer_fixed %}
-      {% include scripts/newsletter.liquid center=true %}
-    {% endif %}
-  </article>
+  </section>
 </div>
+
+{% include visitor_map.liquid %}

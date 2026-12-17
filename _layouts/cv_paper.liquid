@@ -1,0 +1,11 @@
+---
+---
+<div class="cv-paper">
+  <div class="cv-paper-venue">{{ entry.abbr }} {{ entry.year }}</div>
+  <div>
+    <strong>{% if entry.html %}<a href="{{ entry.html }}">{{ entry.title }}</a>{% else %}{{ entry.title }}{% endif %}</strong>
+    <div class="cv-authors">{% include paper_authors.liquid %}</div>
+    <small>{{ entry.journal }}{% if entry.pdf %} · <a href="{{ entry.pdf }}">PDF ↗</a>{% endif %}</small>
+    {% if entry.cv_note %}<span class="cv-sub">{{ entry.cv_note }}</span>{% endif %}
+  </div>
+</div>

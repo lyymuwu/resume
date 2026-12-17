@@ -1,0 +1,5 @@
+{%- for author in entry.author_array -%}
+{% unless forloop.first %}, {% endunless %}
+{%- capture fullname -%}{{ author.first }} {{ author.last }}{%- endcapture -%}
+{%- if fullname == 'Yayuan Li' or fullname == 'YY Li' -%}<strong>{{ fullname }}</strong>{%- else -%}{{ fullname }}{%- endif -%}
+{%- endfor -%}

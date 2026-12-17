@@ -1,0 +1,7 @@
+iclr2027merging1: Can a merged model preserve how each expert behaves without access to its training data?
+iclr2027merging2: What should a model remember as new experts arrive and its memory budget stays fixed?
+li2026trajectories: How does the choice of training trajectories shape a student model’s reasoning?
+li2026spectral: When can knowledge shared by several models hurt the merged model?
+li2025magic: How does calibrating the magnitude of model updates affect a merge?
+li2025timo: How can images and text help each other classify new examples without retraining CLIP?
+zhang2025social: How does social jetlag affect liver metabolism through changes in prolactin rhythms?

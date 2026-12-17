@@ -636,3 +636,8 @@ jsonresume:
   - languages
   - interests
   - references
+
+# Only use a MapMyVisitors widget issued for this homepage.
+visitor_map:
+  widget_id: B4ex_T15GwL2x8L0SOnmnVqH9_F1Tg0I7ICt9kHcY0o
+  profile_url: https://mapmyvisitors.com/web/1ca4b

@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-:sparkles: Two of our papers on model merging have been accepted at ICLR 2027! [Paper 1](https://openreview.net/forum?id=KBNp692qau) · [Paper 2](https://openreview.net/forum?id=X2cuvFmdQ5)
+:sparkles: Two of our papers on model merging have been accepted at ICLR 2027! [Subspace reconstruction](https://openreview.net/forum?id=KBNp692qau) · [Continual merging](https://openreview.net/forum?id=X2cuvFmdQ5)

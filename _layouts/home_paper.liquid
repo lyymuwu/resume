@@ -1,0 +1,28 @@
+---
+---
+<article class="paper" id="{{ entry.key }}">
+  <div class="venue">
+    {{ entry.abbr }} {{ entry.year }}
+    {% if entry.preview %}
+      <img src="{{ entry.preview | prepend: '/assets/img/publication_preview/' | relative_url }}" alt="" loading="lazy">
+    {% endif %}
+  </div>
+  <div>
+    <h3>{% if entry.html %}<a href="{{ entry.html }}">{{ entry.title }}</a>{% else %}{{ entry.title }}{% endif %}</h3>
+    {% if site.data.paper_questions[entry.key] %}<p>{{ site.data.paper_questions[entry.key] }}</p>{% endif %}
+    <div class="paper-meta">
+      <span>
+        {% include paper_authors.liquid %}
+      </span>
+      <div class="resources">
+        {% if entry.html %}
+          <a href="{{ entry.html }}">{% if entry.html contains 'openreview.net' %}OpenReview{% elsif entry.html contains 'arxiv.org' %}arXiv{% else %}Paper{% endif %} ↗</a>
+        {% endif %}
+        {% if entry.pdf %}<a href="{{ entry.pdf }}">PDF ↗</a>{% endif %}
+        {% if entry.code %}<a href="{{ entry.code }}">GitHub ↗</a>{% endif %}
+        {% if entry.wechat %}<a href="{{ entry.wechat }}">WeChat ↗</a>{% endif %}
+        {% if entry.zhihu %}<a href="{{ entry.zhihu }}">Zhihu ↗</a>{% endif %}
+      </div>
+    </div>
+  </div>
+</article>

@@ -1,7 +1,51 @@
-<div class="visitor-counter">
-  <script
-    type="text/javascript"
-    id="mapmyvisitors"
-    src="https://mapmyvisitors.com/map.js?d=xmc6i_SpmLS5vsiluLo5p5JnoxT3upiIFTown0TwlM0&cl=ffffff&w=a&x=y"
-  ></script>
-</div>
+{% assign visitors = site.visitor_map %}
+<section class="visitor-map" aria-labelledby="visitor-heading">
+  <div>
+    <h2 id="visitor-heading">Visitors</h2>
+    <p>Thanks for stopping by. I welcome research collaborations.</p>
+    {% if visitors.profile_url %}
+      <a href="{{ visitors.profile_url | escape }}" target="_blank" rel="noopener">View visitor map ↗</a>
+    {% else %}
+      <a href="mailto:{{ site.data.socials.email | encode_email }}">Get in touch ↗</a>
+    {% endif %}
+  </div>
+  <div class="visitor-graphic">
+    <img class="world-outline" src="{{ '/assets/img/visitor-land.svg' | relative_url }}" alt="">
+    {% if visitors.widget_id %}
+      <div class="visitor-widget" data-id="{{ visitors.widget_id | escape }}"></div>
+      <script>
+        (() => {
+          const slot = document.currentScript.previousElementSibling;
+          const base = 'https://mapmyvisitors.com/map.';
+          const params = '?d=' + encodeURIComponent(slot.dataset.id) + '&cl=add3cd&co=ffffff&ct=214143';
+          function show() {
+            slot.previousElementSibling.hidden = true;
+            slot.classList.add('ready');
+          }
+          // The script uses protocol-relative URLs internally. Local HTML needs HTTPS.
+          if (location.protocol === 'file:') {
+            const image = new Image();
+            image.alt = 'Visitor map for Yayuan Li’s homepage';
+            image.onload = () => { if (image.naturalWidth >= 100) show(); };
+            image.src = base + 'png' + params + '&w=420';
+            slot.append(image);
+            return;
+          }
+          const widget = document.createElement('script');
+          widget.id = 'mapmyvisitors';
+          widget.src = base + 'js' + params + '&w=a';
+          const observer = new MutationObserver(() => {
+            const link = slot.querySelector('#mapmyvisitors-widget[href*="/web/"]');
+            if (!link) return;
+            observer.disconnect();
+            link.href = slot.closest('section').querySelector('a').href;
+            link.setAttribute('aria-label', 'View visitor map');
+            show();
+          });
+          observer.observe(slot, {subtree: true, childList: true, attributes: true, attributeFilter: ['href']});
+          slot.append(widget);
+        })();
+      </script>
+    {% endif %}
+  </div>
+</section>

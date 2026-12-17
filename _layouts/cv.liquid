@@ -2,51 +2,53 @@
 layout: default
 ---
 {% if page.data_source == 'cv' or site.data.resume == null %}
-  <div class="post">
-    <header class="post-header">
-      <h1 class="post-title">
-        {{ page.title }}
-        {% if page.cv_pdf %}
-          <a
-            href="{{ page.cv_pdf | prepend: 'assets/pdf/' | relative_url}}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="float-right"
-            ><i class="fa-solid fa-file-pdf"></i
-          ></a>
-        {% endif %}
-      </h1>
-      {% if page.description %}
-        <p class="post-description">{{ page.description }}</p>
-      {% endif %}
-    </header>
-
-    <article>
-      <div class="cv">
-        {% for entry in site.data.cv %}
-          <a class="anchor" id="{{ entry.title }}"></a>
-          <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">{{ entry.title }}</h3>
-            <div>
-              {% if entry.type == 'list' %}
-                {% include cv/list.liquid %}
-              {% elsif entry.type == 'map' %}
-                {% include cv/map.liquid %}
-              {% elsif entry.type == 'nested_list' %}
-                {% include cv/nested_list.liquid %}
-              {% elsif entry.type == 'time_table' %}
-                {% include cv/time_table.liquid %}
-              {% elsif entry.type == 'list_groups' %}
-                {% include cv/list_groups.liquid %}
-              {% else %}
-                {{ entry.contents }}
-              {% endif %}
-            </div>
+  <article class="academic-cv">
+    {% for section in site.data.cv %}
+      {% if section.type == 'profile' %}
+        <header class="cv-profile">
+          <div class="cv-label">Curriculum Vitae</div>
+          <h1>Yayuan Li <small lang="zh">李雅元</small></h1>
+          <p>{{ section.position }}</p>
+          <span class="cv-sub" lang="zh">{{ section.position_zh }}</span>
+          <div class="cv-links">
+            <a href="mailto:{{ site.data.socials.email | encode_email }}">{{ site.data.socials.email }}</a>
+            <a href="{{ '/' | relative_url }}">Homepage ↗</a>
+            <a href="https://github.com/{{ site.data.socials.github_username }}">GitHub ↗</a>
+            <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Google Scholar ↗</a>
           </div>
-        {% endfor %}
-      </div>
-    </article>
-  </div>
+          <p><strong>Research interests</strong> · {{ section.interests }}</p>
+          <span class="cv-sub" lang="zh">{{ section.interests_zh }}</span>
+        </header>
+      {% else %}
+        {% assign heading = section.title | split: ' | ' %}
+        <section id="{{ heading.first | slugify }}">
+          <h2>{{ heading.first }} <small lang="zh">{{ heading.last }}</small></h2>
+          {% if section.type == 'bibliography' %}
+            {% bibliography --template cv_paper %}
+          {% else %}
+            <div class="cv-entries">
+              {% for item in section.contents %}
+                {% if item.items %}
+                  <div class="cv-awards">
+                    <h3>{{ item.year }}</h3>
+                    <ul>{% for award in item.items %}<li>{{ award }}</li>{% endfor %}</ul>
+                  </div>
+                {% else %}
+                  <div class="cv-entry">
+                    <div class="cv-entry-heading">
+                      <h3>{{ item.title }} <span>· {{ item.institution }}</span></h3>
+                      <span class="cv-date">{{ item.year | replace: ' - ', ' – ' }}</span>
+                    </div>
+                    {% for detail in item.description %}<p>{{ detail }}</p>{% endfor %}
+                  </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+          {% endif %}
+        </section>
+      {% endif %}
+    {% endfor %}
+  </article>
 {% else %}
   <div class="post">
     <header class="post-header">

@@ -285,3 +285,70 @@ ul.timeline li::before {
      color: var(--global-text-color);
 }
 */
+
+/* Compact bilingual CV, shared by the website and the printable view. */
+body.research-home.cv-page {
+  background-image: none;
+  --ink: #20252a;
+  --muted: #56616b;
+  --rule: #dfe4e8;
+  --accent: #245e60;
+  [data-theme="dark"] & {
+    --ink: #edf0f3;
+    --muted: #bec7cd;
+    --rule: #3c454e;
+    --accent: #a8d9d8;
+  }
+}
+
+.cv-page .academic-cv {
+  max-width: 920px;
+  margin: 32px auto 48px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  .cv-label, .cv-date, .cv-paper-venue, .cv-awards h3 {
+    font: 500 13px/1.55 "SFMono-Regular", Menlo, Consolas, monospace;
+    color: var(--muted);
+  }
+  .cv-label { color: var(--accent); text-transform: uppercase; letter-spacing: .12em; }
+  h1, h2, h3 { color: var(--ink); font-family: inherit; }
+  h1 { font-family: "Source Serif 4", Georgia, serif; font-size: 42px; font-weight: 550; letter-spacing: -.032em; margin: 5px 0 8px; }
+  h1 small, h2 small { color: var(--muted); letter-spacing: .04em; font-size: .66em; font-weight: 400; margin-left: 6px; }
+  h2 { font-size: 21px; line-height: 1.35; font-weight: 650; letter-spacing: -.02em; border-bottom: 1px solid var(--rule); padding-bottom: 7px; margin-bottom: 12px; }
+  h3 { font-size: 16px; font-weight: 650; line-height: 1.5; }
+  h3 span { color: var(--muted); font-weight: 400; }
+  section { margin-top: 24px; scroll-margin-top: 72px; }
+  p, li, .cv-authors { color: var(--ink); }
+  .cv-sub { display: block; color: var(--muted); font-size: 13px; line-height: 1.55; }
+  .cv-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 9px 0 14px; font-size: 14px; }
+  .cv-links a { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+  .cv-entry + .cv-entry, .cv-awards + .cv-awards { margin-top: 14px; }
+  .cv-entry-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 18px; }
+  .cv-date { white-space: nowrap; }
+  .cv-entry p { text-wrap: pretty; margin-top: 3px; font-size: 14px; }
+  .cv-paper, .cv-awards { display: grid; grid-template-columns: 95px 1fr; gap: 12px; font-size: 14px; }
+  .cv-paper { margin: 0 0 15px; }
+  .cv-paper strong a { color: var(--ink); font-size: 15px; font-weight: 620; }
+  .cv-paper small { color: var(--muted); font-size: 13px; }
+  .cv-paper-venue { padding-top: 2px; }
+  .cv-awards ul { list-style: none; padding: 0; margin: 0; }
+  .cv-awards li + li { margin-top: 6px; }
+  .cv-entry, .cv-paper, .cv-awards li { break-inside: avoid; }
+  @media (max-width: 700px) {
+    margin-top: 18px;
+    h1 { font-size: 34px; }
+    h2 { font-size: 19px; }
+    h3 { font-size: 15px; }
+    .cv-entry-heading { flex-direction: column-reverse; gap: 2px; }
+    .cv-paper { grid-template-columns: 1fr; gap: 3px; }
+    .cv-links { column-gap: 14px; }
+    .cv-awards { grid-template-columns: 43px 1fr; gap: 7px; }
+  }
+}
+@media print {
+  body.cv-page { padding: 0; }
+  .cv-page #navbar, .cv-page footer, .cv-page #progress { display: none; }
+  .cv-page .academic-cv { margin: 0; }
+  .cv-page .academic-cv h2 { break-after: avoid; }
+}

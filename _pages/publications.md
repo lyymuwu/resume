@@ -1,20 +1,6 @@
 ---
-layout: page
+layout: publications_redirect
 permalink: /publications/
-title: publications
-description: Selected and full publication list.
-nav: true
-nav_order: 2
+title: Publications
+sitemap: false
 ---
-
-<!-- _pages/publications.md -->
-
-<!-- Bibsearch Feature -->
-
-{% include bib_search.liquid %}
-
-<div class="publications">
-{% bibliography %}
-</div>
-
-{% include visitor_map.liquid %}

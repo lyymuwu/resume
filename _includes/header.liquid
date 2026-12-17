@@ -2,7 +2,9 @@
   <!-- Nav Bar -->
   <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
     <div class="container">
-      {% if page.permalink != '/' %}
+      {% if page.layout == 'cv' or page.permalink == '/news/' %}
+        <a class="shell-prompt" href="{{ '/' | relative_url }}" aria-label="Home">yayuan@nju:~$<span aria-hidden="true">_</span></a>
+      {% elsif page.permalink != '/' %}
         <a class="navbar-brand title font-weight-lighter" href="{{ site.baseurl }}/">
           {% if site.title == 'blank' %}
             {% if site.first_name %}
@@ -20,6 +22,8 @@
             {{- site.title -}}
           {% endif %}
         </a>
+      {% elsif page.layout == 'about' %}
+        <a class="shell-prompt" href="#intro" aria-label="Back to introduction">yayuan@nju:~$<span aria-hidden="true">_</span></a>
       {% elsif site.enable_navbar_social %}
         <!-- Social Icons -->
         <div class="navbar-brand social">{% include social.liquid %}</div>
@@ -56,6 +60,9 @@
             </a>
           </li>
 
+          <li class="nav-item">
+            <a class="nav-link" href="{% unless page.permalink == '/' %}{{ '/' | relative_url }}{% endunless %}#publications">Publications</a>
+          </li>
           <!-- Other pages -->
           {% assign sorted_pages = site.pages | sort: 'nav_order' %}
           {% for p in sorted_pages %}
@@ -128,10 +135,11 @@
           {% if site.enable_darkmode %}
             <!-- Toogle theme mode -->
             <li class="toggle-container">
-              <button id="light-toggle" title="Change theme">
-                <i class="ti ti-sun-moon" id="light-toggle-system"></i>
-                <i class="ti ti-moon-filled" id="light-toggle-dark"></i>
-                <i class="ti ti-sun-filled" id="light-toggle-light"></i>
+              <button id="light-toggle" title="Change theme" aria-label="Change theme" type="button">
+                <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true">
+                  <circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                  <path d="M10 1.5a8.5 8.5 0 0 0 0 17Z" fill="currentColor"/>
+                </svg>
               </button>
             </li>
           {% endif %}
