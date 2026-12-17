@@ -430,17 +430,28 @@
   font-display: swap;
 }
 
-/* The display face is limited to the name. Keep a conventional Kai face on the CV. */
-@font-face {
-  font-family: "Zhi Mang Xing";
-  src: url("../fonts/zhi-mang-xing/name.woff2") format("woff2");
-  unicode-range: U+5143, U+674E, U+96C5;
-  font-weight: 400;
-  font-display: swap;
-}
-
-.research-home .identity h1 small {
-  font-family: "Zhi Mang Xing", "STKaiti", "LXGW WenKai", serif;
-  font-size: .62em;
-  letter-spacing: .015em;
+/* 云峰静龙行书, rendered for 李雅元 only. Keep the name selectable and use
+   Kai for print, forced colors and browsers without image masks. */
+@supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
+  @media screen and (forced-colors: none) {
+    .research-home .identity h1 small {
+      display: inline-block;
+      font: inherit;
+      line-height: 1;
+      vertical-align: -.055em;
+      margin: 0 0 0 .19em;
+      height: .62em;
+      width: 1.704em;
+      overflow: hidden;
+      white-space: nowrap;
+      color: transparent;
+      background-color: var(--ink);
+      -webkit-mask: url("../img/yayuan-signature.png") center / contain no-repeat;
+      mask: url("../img/yayuan-signature.png") center / contain no-repeat;
+      @media (max-width: 760px) {
+        display: block;
+        margin: 6px 0 5px .61em;
+      }
+    }
+  }
 }
