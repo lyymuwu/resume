@@ -12,11 +12,14 @@
       {% endif %}
       <meta http-equiv="refresh" content="3; url={{ redirect }}">
     {% endif %}
+    {% if page.layout == 'about' or page.layout == 'cv' or page.permalink == '/news/' %}
+      {% assign research_page = true %}
+    {% endif %}
     {% include head.liquid %}
   </head>
 
   <!-- Body -->
-  <body class="{% if page.layout == 'cv' %}cv-page {% endif %}{% if page.layout == 'about' or page.layout == 'cv' or page.permalink == '/news/' %}research-home {% endif %}{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
+  <body class="{% if page.layout == 'cv' %}cv-page {% endif %}{% if research_page %}research-home {% endif %}{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
     <!-- Header -->
     {% include header.liquid %}
 

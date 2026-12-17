@@ -1,7 +1,15 @@
 // Has to be in the head tag, otherwise a flicker effect will occur.
 
-// Toggle through light, dark, and system theme settings.
+// Research pages use the preview's light default and a two-state theme button.
+let researchTheme = false;
+const themeKey = () => researchTheme ? "resume-theme" : "theme";
+
+// Toggle through light, dark, and system theme settings on other pages.
 let toggleThemeSetting = () => {
+  if (researchTheme) {
+    setThemeSetting(determineComputedTheme() === "dark" ? "light" : "dark");
+    return;
+  }
   let themeSetting = determineThemeSetting();
   if (themeSetting == "system") {
     setThemeSetting("light");
@@ -14,7 +22,7 @@ let toggleThemeSetting = () => {
 
 // Change the theme setting and apply the theme.
 let setThemeSetting = (themeSetting) => {
-  localStorage.setItem("theme", themeSetting);
+  localStorage.setItem(themeKey(), themeSetting);
 
   document.documentElement.setAttribute("data-theme-setting", themeSetting);
 
@@ -25,7 +33,7 @@ let setThemeSetting = (themeSetting) => {
 let applyTheme = () => {
   let theme = determineComputedTheme();
 
-  transTheme();
+  if (!researchTheme) transTheme();
   setHighlight(theme);
   setGiscusTheme(theme);
   setSearchTheme(theme);
@@ -208,7 +216,11 @@ let transTheme = () => {
 // Determine the expected state of the theme toggle, which can be "dark", "light", or
 // "system". Default is "system".
 let determineThemeSetting = () => {
-  let themeSetting = localStorage.getItem("theme");
+  let themeSetting = localStorage.getItem(themeKey());
+  if (researchTheme) {
+    const preference = themeSetting || localStorage.getItem("theme");
+    return preference === "dark" ? "dark" : "light";
+  }
   if (themeSetting != "dark" && themeSetting != "light" && themeSetting != "system") {
     themeSetting = "system";
   }
@@ -231,7 +243,8 @@ let determineComputedTheme = () => {
   }
 };
 
-let initTheme = () => {
+let initTheme = (isResearchPage = false) => {
+  researchTheme = isResearchPage;
   let themeSetting = determineThemeSetting();
 
   setThemeSetting(themeSetting);

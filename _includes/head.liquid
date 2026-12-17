@@ -3,12 +3,14 @@
 
 <!-- Bootstrap & MDB -->
 <link rel="stylesheet" href="{{ '/assets/css/bootstrap.min.css' | relative_url | bust_file_cache }}">
+{% unless research_page %}
 <link
   rel="stylesheet"
   href="{{ site.third_party_libraries.mdb.url.css }}"
   integrity="{{ site.third_party_libraries.mdb.integrity.css }}"
   crossorigin="anonymous"
 >
+{% endunless %}
 
 <!-- Bootstrap Table -->
 {% if page.pretty_table %}
@@ -80,7 +82,7 @@
     id="highlight_theme_dark"
   >
   <script>
-    initTheme();
+    initTheme({% if research_page %}true{% endif %});
   </script>
 {% endif %}
 

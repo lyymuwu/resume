@@ -136,7 +136,6 @@
   a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   #navbar { box-shadow: none; border-bottom: 1px solid var(--rule); }
   #navbar .nav-link { text-transform: capitalize; font-size: 15px; }
-  #navbar a[href$="/cv/"] { text-transform: uppercase; }
   .shell-prompt {
     font: bold 15px var(--mono);
     span { margin-left: 5px; color: var(--prompt); }
@@ -250,7 +249,7 @@
   .venue {
     color: var(--accent); font: 600 13px/1.6 var(--mono); text-align: center;
     img { display: block; margin: 8px auto 0; width: 64px; height: 54px; object-fit: contain; }
-    img[src$="ICLR.svg"] { object-fit: cover; object-position: left center; }
+    img.iclr-icon { object-fit: cover; object-position: left center; }
   }
   .paper-meta, .resources { display: flex; flex-wrap: wrap; gap: 4px 15px; color: var(--muted); font-size: 14px; }
   .paper-meta strong { color: var(--ink); font-weight: 700; }

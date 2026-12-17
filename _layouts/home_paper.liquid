@@ -4,7 +4,7 @@
   <div class="venue">
     {{ entry.abbr }} {{ entry.year }}
     {% if entry.preview %}
-      <img src="{{ entry.preview | prepend: '/assets/img/publication_preview/' | relative_url }}" alt="" loading="lazy">
+      <img{% if entry.preview == 'ICLR.svg' %} class="iclr-icon"{% endif %} src="{{ entry.preview | prepend: '/assets/img/publication_preview/' | relative_url }}" alt="" loading="lazy">
     {% endif %}
   </div>
   <div>
